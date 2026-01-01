@@ -2,6 +2,86 @@
   "$schema": "./schema.json",
   "components": [
     {
+      "name": "blueprint-compiler",
+      "type": "effect-blueprint",
+      "description": "Scaffolding for building compilers/interpreters with typed traversal context. Provides parent references, path tracking, and user-defined metadata.",
+      "files": [
+        "effect-blueprint/blueprint-compiler.ts"
+      ],
+      "dependencies": [
+        "effect/Effect",
+        "effect/Schema"
+      ],
+      "tags": [
+        "blueprint"
+      ]
+    },
+    {
+      "name": "blueprint-define",
+      "type": "effect-blueprint",
+      "description": "Main entry point for defining DSLs. Transforms a BlueprintSpec into a fully-typed namespace with node constructors (Form.Page.make), schemas (Form.Page.AST), and metadata.",
+      "files": [
+        "effect-blueprint/blueprint-define.ts"
+      ],
+      "dependencies": [
+        "effect/Schema"
+      ],
+      "tags": [
+        "blueprint",
+        "dsl",
+        "forms",
+        "schema",
+        "types"
+      ]
+    },
+    {
+      "name": "blueprint-match",
+      "type": "effect-blueprint",
+      "description": "Pattern matching helpers for Blueprint DSL nodes. Provides type-safe matching over tagged union AST nodes with exhaustiveness checking.",
+      "files": [
+        "effect-blueprint/blueprint-match.ts"
+      ],
+      "dependencies": [
+        "effect/Schema"
+      ],
+      "tags": [
+        "blueprint",
+        "dsl"
+      ]
+    },
+    {
+      "name": "blueprint-node",
+      "type": "effect-blueprint",
+      "description": "Creates schema-validated node types with ergonomic .make() constructors. Each node gets a tagged struct schema (AST) and a type-safe constructor.",
+      "files": [
+        "effect-blueprint/blueprint-node.ts"
+      ],
+      "dependencies": [
+        "effect/Schema"
+      ],
+      "tags": [
+        "blueprint",
+        "schema",
+        "types"
+      ]
+    },
+    {
+      "name": "blueprint-types",
+      "type": "effect-blueprint",
+      "description": "Shared type definitions for the Blueprint meta DSL builder. Defines the spec format users pass to Blueprint.define() and the context passed to compilers.",
+      "files": [
+        "effect-blueprint/blueprint-types.ts"
+      ],
+      "dependencies": [],
+      "tags": [
+        "blueprint",
+        "builder",
+        "dsl",
+        "forms",
+        "types"
+      ]
+    },
+    {
       "name": "release-plan",
       "type": "effect-ci",
       "description": "Effect CLI program for generating weekly release notes from git/GitHub activity. Composes git, gh, and Claude CLI commands into typed pipelines.",
@@ -687,6 +767,25 @@
     }
   ],
   "presets": [
+    {
+      "name": "blueprint-full",
+      "description": "Complete effect-blueprint setup with all components",
+      "components": [
+        "blueprint-compiler",
+        "blueprint-define",
+        "blueprint-match",
+        "blueprint-node",
+        "blueprint-types"
+      ]
+    },
+    {
+      "name": "blueprint-minimal",
+      "description": "Minimal effect-blueprint with basic helpers",
+      "components": [
+        "blueprint-compiler",
+        "blueprint-define"
+      ]
+    },
     {
       "name": "ci-full",
       "description": "Complete effect-ci setup with all components",
